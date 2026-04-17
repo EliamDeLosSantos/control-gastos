@@ -1,69 +1,49 @@
-# React + TypeScript + Vite
+# Control de Gastos (Budget Tracker)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small single-page app built with React, TypeScript and Vite to track a budget and personal expenses.
 
-Currently, two official plugins are available:
+**What it does**
+- Set and manage a monthly budget.
+- Add, edit and delete expenses with amount, category and description.
+- View total spent vs. remaining budget and per-category breakdown.
+- Filter expenses by category and view expense details in a modal.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**Features**
+- Persistent state using the app context and reducer logic.
+- Simple, accessible UI components for forms and lists.
+- Lightweight, no backend required (client-side only).
 
-## Expanding the ESLint configuration
+**Tech stack**
+- React + TypeScript
+- Vite for dev server and build
+- Plain CSS for styles
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+**Run locally**
+1. Install dependencies:
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. Start development server:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+npm run dev
+```
+
+3. Build for production:
+
+```
+npm run build
+```
+
+**Key files**
+- `src/components` — UI components (e.g. BudgetForm, ExpenseForm, ExpenseList).
+- `src/context/BudgetContext.tsx` — app context and provider.
+- `src/hooks/useBudget.ts` — custom hook for budget logic.
+- `src/reducers/budget-reducer.ts` — reducer handling budget/expense actions.
+
+**Where to look first**
+- The main UI and state lives in `src/components/BudgetTracker.tsx` and the context in `src/context/BudgetContext.tsx`.
+
+If you want the README in Spanish or want screenshots/usage examples added, tell me and I will update it.
